@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background: #070912;
+  }
+
+  body {
+    @apply bg-ink text-text font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(167, 139, 250, 0.10), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.3);
+    color: #fff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+@layer components {
+  .accent {
+    @apply bg-gradient-brand bg-clip-text text-transparent;
+  }
+
+  .glass-card {
+    @apply bg-ink-2/70 backdrop-blur-xl border border-border rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:border-cyan-border hover:-translate-y-0.5 hover:shadow-glow-cyan;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-brand text-ink shadow-glow-cyan hover:shadow-glow-violet hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply bg-ink-3 text-text border border-border-2 hover:border-cyan-border hover:bg-ink-3/80;
+  }
+
+  .btn-ghost {
+    @apply text-text-2 hover:text-text hover:bg-white/5;
+  }
+
+  .input {
+    @apply w-full rounded-xl bg-ink-3/60 border border-border px-4 py-3 text-sm text-text placeholder:text-text-3 outline-none transition-colors focus:border-cyan-border focus:bg-ink-3;
+  }
+
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-text-2 mb-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .badge-cyan {
+    @apply bg-cyan-soft text-cyan border border-cyan-border;
+  }
+
+  .badge-violet {
+    @apply bg-violet-soft text-violet;
+  }
+
+  .prose-output {
+    @apply text-text leading-relaxed;
+  }
+  .prose-output h1, .prose-output h2, .prose-output h3 {
+    @apply font-display text-text mt-6 mb-3 first:mt-0;
+  }
+  .prose-output h1 { @apply text-2xl font-bold; }
+  .prose-output h2 { @apply text-xl font-bold; }
+  .prose-output h3 { @apply text-lg font-semibold; }
+  .prose-output p { @apply mb-3; }
+  .prose-output ul, .prose-output ol { @apply mb-3 pl-6 space-y-1; }
+  .prose-output ul { @apply list-disc; }
+  .prose-output ol { @apply list-decimal; }
+  .prose-output strong { @apply text-white font-semibold; }
+  .prose-output code { @apply bg-ink-3 px-1.5 py-0.5 rounded text-cyan text-xs; }
+  .prose-output blockquote { @apply border-l-2 border-cyan-border pl-4 italic text-text-2 my-3; }
+  .prose-output hr { @apply border-border my-4; }
+  .prose-output a { @apply text-cyan hover:underline; }
+  .prose-output em { @apply italic; }
+  .prose-output pre { @apply bg-ink-3 border border-border rounded-lg p-4 my-3 overflow-x-auto text-xs; }
+  .prose-output pre code { @apply bg-transparent p-0 text-text; }
+  .prose-output table { @apply w-full text-sm my-4 border-collapse; }
+  .prose-output thead { @apply bg-ink-3/60; }
+  .prose-output th { @apply text-left font-semibold px-3 py-2 border border-border text-text; }
+  .prose-output td { @apply px-3 py-2 border border-border align-top; }
+  .prose-output tbody tr:nth-child(even) { @apply bg-white/[0.02]; }
+}
+
+@layer utilities {
+  .container-app {
+    @apply max-w-7xl mx-auto px-5 sm:px-8;
+  }
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-5 sm:px-8;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
